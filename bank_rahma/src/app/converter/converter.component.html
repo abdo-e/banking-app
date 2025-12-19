@@ -1,0 +1,122 @@
+<div class="relative min-h-screen pt-32 pb-20 px-6 bg-slate-950 flex flex-col items-center">
+  <app-navbar></app-navbar>
+
+  <!-- Animated Grid Background (Subtle) -->
+  <div
+    class="absolute inset-0 opacity-10 [background-image:linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] [background-size:40px_40px]">
+  </div>
+
+  <div class="relative z-10 w-full max-w-3xl animate-fadeIn">
+    <div class="text-center mb-16">
+      <h1 class="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight">Currency <span
+          class="text-gradient">Exchange</span></h1>
+      <p class="text-slate-400">Real-time global currency conversion at your fingertips.</p>
+    </div>
+
+    <div class="glass-dark p-1 rounded-[3.5rem] bg-gradient-to-br from-white/10 to-transparent">
+      <div class="bg-slate-900/90 backdrop-blur-3xl p-10 md:p-14 rounded-[3.4rem]">
+        <form (ngSubmit)="onSubmit()" #converterForm="ngForm" class="space-y-10">
+          <!-- Amount -->
+          <div class="space-y-4">
+            <label class="text-sm font-semibold text-slate-300 ml-1">Transfer Amount</label>
+            <div class="relative">
+              <input type="number" name="amount" [(ngModel)]="amount" required min="1" step="any"
+                class="block w-full px-8 py-6 text-3xl font-bold text-white bg-slate-950/50 border border-slate-800 rounded-3xl focus:border-cyan-500/50 focus:ring-4 focus:ring-cyan-500/10 focus:outline-none transition-all placeholder-slate-800"
+                placeholder="0.00" />
+              <div class="absolute right-8 top-1/2 -translate-y-1/2 text-slate-500 font-black text-xl">TND</div>
+            </div>
+          </div>
+
+          <!-- Currency Selection Terminal -->
+          <div class="flex flex-col md:flex-row items-center gap-6 relative">
+            <!-- From -->
+            <div class="w-full space-y-3">
+              <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Origin</label>
+              <div
+                class="px-6 py-4 bg-slate-800/50 border border-slate-700/50 rounded-2xl text-slate-300 font-bold flex items-center justify-between">
+                <span>Tunisian Dinar</span>
+                <span class="text-cyan-500">TND</span>
+              </div>
+            </div>
+
+            <!-- Interaction Icon -->
+            <div class="shrink-0 flex items-center justify-center p-4">
+              <div
+                class="w-12 h-12 rounded-full bg-cyan-500 shadow-lg shadow-cyan-500/40 flex items-center justify-center text-slate-950 transition-transform hover:rotate-180 cursor-pointer"
+                (click)="onSwitch()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- To -->
+            <div class="w-full space-y-3">
+              <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Destination Target</label>
+              <div class="relative">
+                <select name="currencyTo" [(ngModel)]="currencyTo" required
+                  class="block w-full px-6 py-4 appearance-none bg-slate-950 border border-slate-800 rounded-2xl text-white font-bold focus:border-cyan-500/50 focus:outline-none transition-all cursor-pointer">
+                  <option value="EUR">Euro (EUR)</option>
+                  <option value="USD">US Dollar (USD)</option>
+                  <option value="QAR">Qatari Riyal (QAR)</option>
+                  <option value="SAR">Saudi Riyal (SAR)</option>
+                  <option value="GBP">British Pound (GBP)</option>
+                  <option value="CAD">Canadian Dollar (CAD)</option>
+                  <option value="JPY">Japanese Yen (JPY)</option>
+                  <option value="CNY">Chinese Yuan (CNY)</option>
+                </select>
+                <div class="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action -->
+          <button type="submit" [disabled]="!converterForm.valid"
+            class="w-full py-6 bg-white text-slate-950 font-black rounded-3xl shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all text-xl disabled:opacity-50 disabled:cursor-not-allowed">
+            Initiate Conversion
+          </button>
+        </form>
+
+        <!-- Result Console -->
+        <div *ngIf="conversionResult !== null" class="mt-12 animate-fadeIn">
+          <div
+            class="p-8 rounded-[2.5rem] bg-gradient-to-r from-slate-950 to-slate-900 border border-cyan-500/20 shadow-inner">
+            <div class="flex justify-between items-end mb-4">
+              <span class="text-slate-500 font-bold uppercase tracking-widest text-xs">Final Result</span>
+              <span class="text-cyan-500 text-xs font-medium">Updated 1 min ago</span>
+            </div>
+            <div class="text-5xl font-black text-white mb-4">
+              {{ conversionResult.toFixed(2) }} <span class="text-gradient">{{ currencyTo }}</span>
+            </div>
+            <div class="flex items-center text-slate-400 text-sm">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Market Rate: 1 {{ currencyFrom }} = {{ conversionRate.toFixed(4) }} {{ currencyTo }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security disclaimer -->
+    <div class="mt-12 flex items-center justify-center space-x-6 text-slate-600">
+      <div class="flex items-center"><svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+          </path>
+        </svg>Verified Rates</div>
+      <div class="flex items-center"><svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd"
+            d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+            clip-rule="evenodd"></path>
+        </svg>Secure Session</div>
+    </div>
+  </div>
+</div>
