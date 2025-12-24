@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';  
+import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginComponent } from './login/login.component';
@@ -15,6 +15,11 @@ import { SignupComponent } from './signup/signup.component';
 import { CalculatorComponent } from './calculator/calculator.component';
 import { ConverterComponent } from './converter/converter.component';
 import { HttpClientModule } from '@angular/common/http';
+import { ThreeBackgroundComponent } from './three-background/three-background.component';
+import { FeatureCardComponent } from './feature-card/feature-card.component';
+import { GlobeComponent } from './globe/globe.component';
+import { StatsCounterComponent } from './stats-counter/stats-counter.component';
+import { CommonModule } from '@angular/common';
 
 
 
@@ -31,14 +36,19 @@ import { HttpClientModule } from '@angular/common/http';
     SlidershowComponent,
     SignupComponent,
     CalculatorComponent,
-    ConverterComponent
-   
+    ConverterComponent,
+    ThreeBackgroundComponent,
+    FeatureCardComponent,
+    GlobeComponent,
+    StatsCounterComponent
+
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    HttpClientModule
+    HttpClientModule,
+    CommonModule
 
   ],
   providers: [],

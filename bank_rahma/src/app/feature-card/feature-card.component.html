@@ -1,0 +1,39 @@
+<div class="card perspective-1000 group cursor-pointer" (mousemove)="onMouseMove($event)" (mouseleave)="onMouseLeave()"
+    [style.transform]="'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)'">
+    <div class="relative p-8 rounded-2xl bg-gradient-to-br backdrop-blur-xl border border-white/10 
+              transition-all duration-500 preserve-3d overflow-hidden h-full" [ngClass]="getGradientClass()"
+        [style.borderColor]="getBorderColor()">
+
+        <!-- Glow Effect -->
+        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+            [style.background]="'radial-gradient(circle at ' + glowX + '% ' + glowY + '%, ' + getBorderColor() + ' 0%, transparent 60%)'">
+        </div>
+
+        <!-- Shimmer Effect -->
+        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 overflow-hidden rounded-2xl pointer-events-none">
+            <div class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 
+                  bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+        </div>
+
+        <!-- Icon -->
+        <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform duration-500"
+            [style.filter]="getIconGlow()">
+            {{ icon }}
+        </div>
+
+        <!-- Content -->
+        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-gradient-cyber transition-all duration-300">
+            {{ title }}
+        </h3>
+
+        <p class="text-slate-400 group-hover:text-slate-300 transition-colors duration-300 leading-relaxed">
+            {{ description }}
+        </p>
+
+        <!-- Bottom Border Glow -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-0.5 rounded-full opacity-0 group-hover:opacity-100 
+                transition-all duration-500 group-hover:w-3/4"
+            [style.background]="'linear-gradient(90deg, transparent, ' + getBorderColor() + ', transparent)'">
+        </div>
+    </div>
+</div>

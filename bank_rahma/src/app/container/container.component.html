@@ -1,64 +1,143 @@
-<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-  <!-- Dynamic Background -->
-  <div class="absolute inset-0 z-0">
-    <video [autoplay] muted loop class="w-full h-full object-cover scale-110 opacity-40 blur-[2px]">
-      <source src="../../assets/img/Bank stock video-NO COPYRIGHT VIDEO.mp4" type="video/mp4">
-    </video>
-    <!-- Overlay Gradient -->
-    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/80 to-slate-950"></div>
-  </div>
+<section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-24">
+  <!-- 3D Three.js Background -->
+  <app-three-background></app-three-background>
 
-  <!-- Decorative Shapes -->
-  <div class="absolute top-1/4 -left-20 w-96 h-96 bg-cyan-600/20 rounded-full blur-[100px] animate-float"></div>
-  <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] animate-float stagger-2">
+  <!-- Decorative Blobs -->
+  <div class="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-cyber-cyan/10 rounded-full blur-[150px] animate-blob">
+  </div>
+  <div
+    class="absolute bottom-1/3 -right-32 w-[600px] h-[600px] bg-cyber-purple/10 rounded-full blur-[180px] animate-blob stagger-2">
+  </div>
+  <div
+    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-neon-pink/5 rounded-full blur-[200px] animate-blob stagger-3">
   </div>
 
   <!-- Hero Content -->
-  <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
-    <div
-      class="inline-flex items-center px-4 py-2 rounded-full glass border-cyan-500/30 text-cyan-400 text-sm font-semibold mb-8 animate-fadeIn stagger-1">
-      <span class="relative flex h-3 w-3 mr-3">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 text-center mb-16">
+    <!-- Badge -->
+    <div class="inline-flex items-center px-6 py-3 rounded-full glass-cyber text-cyber-cyan text-sm font-cyber 
+                tracking-widest mb-10 animate-fadeIn border-glow">
+      <span class="relative flex h-3 w-3 mr-4">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-cyan opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-3 w-3 bg-cyber-cyan"></span>
       </span>
-      A NEW ERA OF DIGITAL BANKING
+      THE FUTURE OF BANKING
     </div>
 
-    <h1 class="text-6xl md:text-8xl font-black tracking-tight mb-6 leading-none animate-fadeIn stagger-2">
-      Secure Your <span class="text-gradient animate-glow">Future</span><br>
-      With Rahma Bank.
+    <!-- Main Title -->
+    <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-8 leading-none animate-fadeIn stagger-1">
+      <span class="block text-white mb-2">Banking</span>
+      <span class="block text-gradient-cyber text-glow font-cyber">REIMAGINED</span>
     </h1>
 
-    <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto mb-12 animate-fadeIn stagger-3 leading-relaxed">
-      Experience seamless, ultra-secure financial empowerment. We bridge the gap between traditional reliability and
-      futuristic innovation.
+    <!-- Subtitle -->
+    <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto mb-16 animate-fadeIn stagger-2 leading-relaxed">
+      Experience the next generation of secure, seamless financial services.
+      <span class="text-cyber-cyan">Powered by cutting-edge technology</span>, designed for the future.
     </p>
 
-    <!-- Slidershow / Features Integration -->
-    <div class="animate-fadeIn stagger-3 w-full">
-      <app-slidershow></app-slidershow>
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fadeIn stagger-3">
+      <a routerLink="/signup" class="group relative px-10 py-5 rounded-2xl font-bold text-lg overflow-hidden 
+               bg-gradient-to-r from-cyber-cyan to-cosmic-blue text-deep-space
+               hover:shadow-cyber transition-all duration-500 hover:scale-105 active:scale-95">
+        <span class="relative z-10 font-cyber tracking-wider">GET STARTED</span>
+        <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+      </a>
+      <a routerLink="/about-us" class="group px-10 py-5 glass-ultra rounded-2xl font-bold text-lg 
+               hover:bg-white/10 transition-all duration-300 neon-border">
+        <span class="font-cyber tracking-wider">LEARN MORE</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Features Grid -->
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 mb-24">
+    <div class="text-center mb-16 animate-fadeIn stagger-4">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        Why Choose <span class="text-gradient-cyber">Rahma Bank</span>?
+      </h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">
+        Revolutionary features built for the modern era
+      </p>
     </div>
 
-    <!-- CTA Buttons -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mt-16 animate-fadeIn stagger-3">
-      <a routerLink="/signup"
-        class="group relative px-8 py-4 bg-cyan-500 text-slate-950 rounded-2xl font-bold text-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-lg shadow-cyan-500/40">
-        <span class="relative z-10">Get Started Now</span>
-        <div
-          class="absolute inset-0 bg-white group-hover:translate-x-full transition-transform duration-500 translate-x-[-100%] opacity-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <app-feature-card icon="🔒" title="Military-Grade Security"
+        description="256-bit encryption with biometric authentication and real-time fraud detection." gradient="cyan"
+        class="animate-fadeIn stagger-1">
+      </app-feature-card>
+
+      <app-feature-card icon="⚡" title="Instant Transfers"
+        description="Send money globally in seconds with zero fees on international transactions." gradient="purple"
+        class="animate-fadeIn stagger-2">
+      </app-feature-card>
+
+      <app-feature-card icon="🌐" title="Global Access"
+        description="Access your accounts from 150+ countries with local currency support." gradient="pink"
+        class="animate-fadeIn stagger-3">
+      </app-feature-card>
+
+      <app-feature-card icon="📊" title="AI Insights"
+        description="Smart analytics powered by AI to help you make better financial decisions." gradient="cyan"
+        class="animate-fadeIn stagger-4">
+      </app-feature-card>
+    </div>
+  </div>
+
+  <!-- Globe Section -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-6 mb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="text-left animate-fadeIn">
+        <h2 class="text-4xl md:text-5xl font-bold mb-6">
+          <span class="text-gradient-cyber">Global</span> Banking Network
+        </h2>
+        <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+          Connected to over 10,000 banks worldwide. Transfer money, convert currencies,
+          and manage investments across borders with unprecedented ease.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <div class="glass-ultra px-6 py-3 rounded-full">
+            <span class="text-cyber-cyan font-cyber">150+ Countries</span>
+          </div>
+          <div class="glass-ultra px-6 py-3 rounded-full">
+            <span class="text-cyber-purple font-cyber">50+ Currencies</span>
+          </div>
+          <div class="glass-ultra px-6 py-3 rounded-full">
+            <span class="text-neon-pink font-cyber">24/7 Support</span>
+          </div>
         </div>
-      </a>
-      <a routerLink="/about-us"
-        class="px-8 py-4 glass border-white/10 rounded-2xl font-bold text-lg hover:bg-white/5 transition-all">
-        Learn More
-      </a>
+      </div>
+      <app-globe class="animate-fadeIn stagger-2"></app-globe>
+    </div>
+  </div>
+
+  <!-- Stats Section -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-6 mb-24">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        Trusted by <span class="text-gradient-cyber">Millions</span>
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <app-stats-counter [endValue]="10000000" suffix="+" label="Active Users" icon="👥">
+      </app-stats-counter>
+      <app-stats-counter [endValue]="50000000000" prefix="$" label="Transactions" icon="💰">
+      </app-stats-counter>
+      <app-stats-counter [endValue]="150" suffix="+" label="Countries" icon="🌍">
+      </app-stats-counter>
+      <app-stats-counter [endValue]="99" suffix=".9%" label="Uptime" icon="⚡">
+      </app-stats-counter>
     </div>
   </div>
 
   <!-- Scroll Indicator -->
-  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-    </svg>
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-60 z-20">
+    <div class="flex flex-col items-center gap-2">
+      <span class="text-xs font-cyber text-cyber-cyan tracking-widest">SCROLL</span>
+      <svg class="w-6 h-6 text-cyber-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
   </div>
 </section>
